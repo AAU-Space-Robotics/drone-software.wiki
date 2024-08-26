@@ -9,13 +9,17 @@ Drone boot guide.
 3. Boot the PC.
 - Passcode: magnuspc
 - Open two fresh terminals.
-  1. Terminal
+  First Terminal:
   - The first terminal will be used to connect to the drone.
   - Enter: ssh jetson@192.168.0.102
   - Ip might be wrong. Check for the drone IP, and place it in the IP part of the command: "ssh jetson2@IP"
   - Enter code "jetson". Most likely, you will have to do it twice.
   - Enter command "fc". This will make sure you are in the right workplace.
   - Enter command "ros2 run drone fc_cmd.py"
+  Second Terminal:
+  - Enter command "fc". This will make sure you are in the right workplace.
+  - Enter command "ros2 run drone manual_cmd.py"
 
+You should now be able to fly.
 
  
