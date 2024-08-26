@@ -20,6 +20,9 @@ First Terminal:
 
 Second Terminal:
   - Enter command "fc". This will make sure you are in the right workplace.
+  - Turn on the controller. Make sure all switches are in the off position. This means all switches should point to the back, and the thrust stick down
+![image](https://github.com/user-attachments/assets/c2702d5d-4c48-4b96-8cc8-25baf49f6970)
+  - Plug in the USB cable to the PC, but not before all the switches are in the off position. 
   - Enter command "ros2 run drone manual_cmd.py"
 
 You should now be able to fly.
