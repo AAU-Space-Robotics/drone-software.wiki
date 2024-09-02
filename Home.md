@@ -10,22 +10,26 @@ Drone boot guide.
 - Passcode: magnuspc
 - Open two fresh terminals.
   
-First Terminal:
-  - The first terminal will be used to connect to the drone.
+First & second Terminal:
+  - The first two terminals will be used to connect to the drone.
   - Enter: ssh jetson@192.168.0.102
   - Ip might be wrong. Check for the drone IP, and place it in the IP part of the command: "ssh jetson2@IP"
   - Enter code "jetson". Most likely, you will have to do it twice.
   - Enter command "fc". This will make sure you are in the right workplace.
-  - Enter command "ros2 run drone fc_cmd.py"
+  - Enter command "ros2 run drone fc_cmd.py" for the first terminal
+  - Enter command "ros2 run drone camera.py" for the second terminal
 
-Second Terminal:
+This will enable flight, and publish images. Make sure the camera node is not throwing an error, like "couldn't connect to device" before proceeding.
+
+Third & fourth Terminal:
   - Enter command "fc". This will make sure you are in the right workplace.
   - Turn on the controller. Make sure all switches are in the off position. This means all switches should point to the back, and the thrust stick down
 
 ![image](https://github.com/user-attachments/assets/c2702d5d-4c48-4b96-8cc8-25baf49f6970)
   - Plug in the USB cable to the PC, but not before all the switches are in the off position. 
-  - Enter command "ros2 run drone manual_cmd.py"
+  - Enter command "ros2 run drone manual_cmd.py" in the third terminal
+  - Enter command "ros2 run drone save_images.py" in the fourth terminal
 
-You should now be able to fly.
+You should now be able to fly, and save the needed images.
 
  
