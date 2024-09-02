@@ -16,8 +16,8 @@ First & second Terminal:
   - Ip might be wrong. Check for the drone IP, and place it in the IP part of the command: "ssh jetson2@IP"
   - Enter code "jetson". Most likely, you will have to do it twice.
   - Enter command "fc". This will make sure you are in the right workplace.
-  - Enter command "ros2 run drone fc_cmd.py" for the first terminal
-  - Enter command "ros2 run drone camera.py" for the second terminal
+  - Enter command "ros2 run drone fc_cmd.py" in the first terminal
+  - Enter command "ros2 run drone camera.py" in the second terminal
 
 This will enable flight, and publish images. Make sure the camera node is not throwing an error, like "couldn't connect to device" before proceeding.
 
