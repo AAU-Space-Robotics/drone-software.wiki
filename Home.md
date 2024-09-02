@@ -32,4 +32,6 @@ Third & fourth Terminal:
 
 You should now be able to fly, and save the needed images.
 
+You will find the images in the workspace under the folder "saves_images"
+
  
