@@ -4,7 +4,7 @@ This page gives a concise map of the workspace and runtime data flow.
 
 ## Workspace Package Roles
 
-- asr_autopilot: Offboard control core, state/safety handling, DroneCommand action server
+- asr_autopilot: Offboard control core, state/safety handling, layered safety rails, DroneCommand action server
 - asr_gcs: Ground control applications (GUI, manual input, heartbeat)
 - asr_sensors: Sensor and utility nodes (including camera and LED integration)
 - asr_perception: Perception components and optional containerized workflows

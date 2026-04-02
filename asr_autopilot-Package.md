@@ -9,8 +9,26 @@ asr_autopilot is the core offboard control node. It receives vehicle state and o
 - Serve DroneCommand action endpoint
 - Track and publish drone state
 - Convert command intents to attitude and vehicle command outputs
-- Enforce safety checks (heartbeat timeout, battery checks, geofence, fallback behavior)
+- Enforce layered safety rails (heartbeat timeout, battery checks, geofence, fallback behavior)
 - Support position source selection (PX4 local position or mocap)
+
+## Safety Rails in Code
+
+The autopilot does not rely on a single emergency path. Instead, it applies a set of layered safety rails that continuously monitor operator connectivity, vehicle state, and the available position estimate. When one of those inputs becomes unreliable, the system switches to a more conservative behavior rather than continuing the mission unchecked.
+
+### 1. Emergency Stop
+
+The strongest safety layer is the manual kill switch exposed through the GCS. It allows the operator to immediately stop the drone when unsafe or unpredictable behavior is observed. This safeguard only works while the ground station connection is still available, which makes the heartbeat path an important part of the overall safety design.
+
+### 2. Controlled Landing with a Valid Position Estimate
+
+If communication with the GCS is lost, the autopilot stops the active mission and transitions to a controlled landing. When a valid position estimate is available, the drone can keep the current local XY position while descending in a controlled way. If LiDAR altitude data is available, it is used to refine the vertical descent and improve landing precision.
+
+### 3. Controlled Landing without a Valid Position Estimate
+
+If communication is lost and no reliable position estimate is available, the system falls back to a more conservative landing strategy. In this mode, the controller keeps roll and pitch near zero, reduces thrust gradually, and uses any available LiDAR depth measurement to support the descent. This may still result in a harder landing than the previous mode, but it is preferred over a sudden motor shutdown because it reduces the risk of losing attitude stability entirely.
+
+These safety rails are complemented by configurable battery and geofence checks, so the vehicle can also react to low-energy conditions or mission boundary violations before the situation becomes critical.
 
 ## Key Interfaces
 
@@ -65,8 +83,8 @@ Examples:
 
 ## Safety Behavior Notes
 
-- GCS heartbeat timeout can trigger safety response
-- Battery and geofence checks are configurable
+- GCS heartbeat timeout can trigger the safety response chain
+- Battery and geofence checks are configurable and should be validated per test campaign
 - Offboard operation depends on regular command/input continuity
 
 ## Operational Advice

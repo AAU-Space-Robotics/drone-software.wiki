@@ -5,7 +5,7 @@ This wiki is the operational and developer documentation for the drone-software 
 Current baseline:
 - ROS 2 distro: Jazzy
 - Primary onboard computer: Raspberry Pi 5
-- Secondary platform: Jetson Orin (draft setup, not complete yet)
+- Secondary platform: Jetson Orin (draft setup under validation)
 
 ## Start Here
 
