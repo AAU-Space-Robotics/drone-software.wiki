@@ -14,7 +14,7 @@ The table below gives a compact view of the drone's physical design and the role
 | Position estimation | Global localization for autonomous flight | H-RTK F9P GNSS with base station support |
 | Telemetry link | Ground-station communication | SiK Radio at 915 MHz |
 | Power system | Electrical distribution and flight power | 4-cell LiPo battery, BEC for peripherals |
-| Perception payload | Depth and RGB sensing for probe detection | Intel RealSense D435 planned / integrated in the design |
+| Perception payload | Depth and RGB sensing for probe detection | Intel RealSense D435 integrated on the platform |
 
 ## Drone Overview
 
@@ -32,7 +32,7 @@ At the current hardware development stage, the drone can be viewed as a layered 
 4. The GNSS/RTK system provides position estimation for autonomous flight.
 5. The telemetry radio maintains communication with the ground station.
 6. The power system supplies the flight stack and peripherals.
-7. The perception payload will support probe localization once fully integrated.
+7. The integrated perception payload supports probe localization workflows.
 
 This structure is intended to support both the current development state and future competition requirements.
 
@@ -40,22 +40,22 @@ This structure is intended to support both the current development state and fut
 
 The table below expands the information matrix into a component-level summary.
 
-| Component | Specification | Purpose |
-| --- | --- | --- |
-| Flight Controller | Cube Orange ADS Kit | Main PX4 flight control unit |
-| Platform | Holybro X500 V2 Kit | Base frame and propulsion platform |
-| Motors | Holybro 2216 KV880 | Lift and attitude control |
-| ESCs | BLHeli S ESC 20A | Motor speed control |
-| Propellers | 1045 | Thrust generation |
-| Power Distribution Board | XT60 plug for battery, XT30 plugs for ESCs and peripherals | Power routing |
-| Battery | 4-cell LiPo battery | Main flight power source |
-| Onboard Computer | Raspberry Pi 5, with Jetson Orin Nano as a future upgrade path | Mission execution and ROS 2 integration |
-| BEC | 5V, 5A | Regulated peripheral power |
-| Telemetry | SiK Radio, 500mW, 915 MHz | Ground-station data link |
-| Position Estimation System | H-RTK F9P GNSS Series | Autonomous localization |
-| Antenna | Helical | GNSS reception |
-| Base Station | Included | RTK reference support |
-| Camera Payload | Intel RealSense D435 | RGB and depth sensing for perception |
+| Component | Qty | Specification | Purpose |
+| --- | --- | --- | --- |
+| Flight Controller | 1 | Cube Orange ADS Kit | Main PX4 flight control unit |
+| Platform | 1 | Holybro X500 V2 Kit | Base frame and propulsion platform |
+| Motors | 4 | Holybro 2216 KV880 | Lift and attitude control |
+| ESCs | 4 | BLHeli S ESC 20A | Motor speed control |
+| Propellers | 4 | 1045 | Thrust generation |
+| Power Distribution Board | 1 | XT60 plug for battery, XT30 plugs for ESCs and peripherals | Power routing |
+| Battery | 1 | 4-cell LiPo battery | Main flight power source |
+| Onboard Computer | 1 | Raspberry Pi 5, with Jetson Orin Nano as a future upgrade path | Mission execution and ROS 2 integration |
+| BEC | 1 | 5V, 5A | Regulated peripheral power |
+| Telemetry | 1 | SiK Radio, 500mW, 915 MHz | Ground-station data link |
+| Position Estimation System | 1 | H-RTK F9P GNSS Series | Autonomous localization |
+| Antenna | 1 | Helical | GNSS reception |
+| Base Station | 1 | Included | RTK reference support |
+| Camera Payload | 1 | Intel RealSense D435 | RGB and depth sensing for perception |
 
 ## Technical Budgets
 
@@ -73,7 +73,7 @@ The power consumption and weight distribution are important for ensuring the dro
 | Raspberry Pi 5 | 5 | 1.2 | 6 |
 | Intel RealSense D435 | 5 | 0.4 | 0.7 |
 | Battery | 14.8 | Capacity: 3.7Ah (54.76 Wh) | -- |
-| Average Runtime (95-10% battery) | -- | 0.5 hours | -- |
+| Average Runtime (95-10% battery) | -- | 0.25 hours | -- |
 | Total Consumption | -- | 17.765 | 24.595 |
 
 ### Weight Budget
@@ -98,18 +98,13 @@ The drone was not purchased as a pre-assembled unit; rather, the team selected e
 
 The onboard computer, currently a Raspberry Pi 5, runs Ubuntu 24.04 to ensure compatibility with ROS 2. This setup was chosen for its structured framework, scalability, and support for distributed systems, making it suitable for managing complex drone operations. The code required to fly the drone runs onboard. In principle, the drone could fly without a ground-station connection, but safety systems are implemented to prevent that behavior during normal operation. The onboard computer uses uXRCE-DDS middleware to expose uORB messages from the flight controller as ROS 2 topics, with communication occurring over a serial port on the Raspberry Pi.
 
-The flight controller maintains the drone's specified orientation and thrust level while publishing state data such as attitude, acceleration, and global position estimates to the onboard computer. This data allows the onboard computer to run the control program in MATLAB Simulink. The flight code is written in C++ to ensure real-time responsiveness, which is important for preventing crashes. The onboard computer requires attitude, acceleration, and global position data to control the drone's position and move it autonomously between designated locations. The current control system is a proportional-derivative controller that uses minimum-snap interpolation between waypoints.
+The flight controller maintains the drone's specified orientation and thrust level while publishing state data such as attitude, acceleration, and global position estimates to the onboard computer. This data allows the onboard computer to run the control program in MATLAB Simulink. The flight code is written in C++ to ensure real-time responsiveness, which is important for preventing crashes. The onboard computer requires attitude, acceleration, and global position data to control the drone's position and move it autonomously between designated locations. The current control system uses a cascaded position/velocity control loop.
 
-The main program on the onboard PC acts as the mission executor. It follows commands and decides how to fly to the target locations at specified times. An external GCS is always present to monitor drone behavior. In addition to the custom GUI in the GCS, MATLAB serves as the mission planner and handles the computer vision tasks. Because MATLAB runs on an external PC, the need for heavy neural-network computation on the onboard Raspberry Pi is reduced. With this setup, the drone is estimated to be able to fly for roughly 30 minutes under the stated configuration.
+The main program on the onboard PC acts as the mission executor. It follows commands and decides how to fly to the target locations at specified times. An external GCS is always present to monitor drone behavior. In addition to the custom GUI in the GCS, MATLAB serves as the mission planner and handles the computer vision tasks. Because MATLAB runs on an external PC, the need for heavy neural-network computation on the onboard Raspberry Pi is reduced. With this setup, the drone is estimated to be able to fly for roughly 15 minutes under the stated configuration.
 
 ## Development Outlook
 
-The current hardware is intended to support the competition setup, but the design is still evolving. The most important upcoming addition is the full camera pipeline for probe detection, together with the corresponding offboard inference flow. If needed, this section can be expanded later with wiring diagrams, interface pinouts, and the final field-tested software stack.
-
-## Platform Pages
-
-- [Raspberry Pi 5 Setup](Physical-Setup-Raspberry-Pi-5)
-- [Jetson Orin Setup (Draft)](Physical-Setup-Jetson-Orin-Draft)
+The current hardware supports physical flight testing, and the design is evolving toward a higher-end airframe. The next hardware iteration is a custom drone frame with larger motors and dual batteries to improve thrust margin and extend flight time.
 
 ## Wiring Baseline (Cube Orange <-> Onboard Computer)
 
@@ -122,17 +117,10 @@ Typical UART mapping:
 
 Always verify exact pinout for your cable harness before power-on.
 
-## PX4 Parameter Baseline
+## Related Setup Pages
 
-Set in QGroundControl:
-
-```text
-MAV_1_CONFIG = TELEM 2
-SER_TEL2_BAUD = 921600
-UXRCE_DDS_CFG = TELEM2
-```
-
-Reboot flight controller after updates.
+- [FCU Setup](FCU-Setup)
+- [Onboard PC Setup](Onboard-PC-Setup)
 
 ## Validation Checklist
 
@@ -140,3 +128,12 @@ Reboot flight controller after updates.
 - Micro XRCE Agent can connect on expected transport
 - ROS 2 nodes receive PX4 state topics
 - Action server /asr/thyra/in/drone_command is available
+
+## Completion Criteria
+
+Move to [FCU Setup](FCU-Setup) when all of the following are true:
+
+- Airframe assembly is complete and mechanically secure
+- Power wiring is complete and verified
+- FCU <-> onboard companion wiring is complete (TELEM2 link)
+- No loose connections remain after a power-cycle check

@@ -8,6 +8,14 @@ This page gives the shortest path to a working setup for development and basic o
 - Access to this repository
 - Access to AAU Space Robotics forks for PX4 and px4_msgs
 
+## Bring-Up Order (Physical System)
+
+Use this order for first-time physical bring-up:
+
+1. [Physical Drone Setup](Physical-Drone-Setup)
+2. [FCU Setup](FCU-Setup)
+3. [Onboard PC Setup](Onboard-PC-Setup)
+
 ## 1. Clone Repository
 
 ```bash
@@ -20,14 +28,29 @@ cd drone-software
 For development machine and simulation support:
 
 ```bash
-bash setup/setup_workspace.sh
+./setup/setup_workspace.sh
 ```
 
 For onboard Raspberry Pi 5 setup:
 
 ```bash
-bash setup/setup_workspace_pi.sh
+./setup/setup_workspace_pi.sh
 ```
+
+If you get a permission error, run the script with:
+
+```bash
+bash setup/setup_workspace.sh
+```
+
+## Setup Time Expectations
+
+Both setup scripts can take a long time to finish.
+
+- Development machine + simulation script can be slow because it installs and builds simulation dependencies.
+- Raspberry Pi 5 setup can also be slow because package installation and build steps are much slower on Pi hardware.
+- The Pi setup does not include simulation support. This is intentional, since simulation workloads are too heavy for typical onboard Pi operation.
+- Running development in WSL is possible but not recommended for simulation-heavy work. Expect additional lag and overhead compared to a native Linux setup.
 
 ## 3. Build Workspace
 
@@ -44,11 +67,17 @@ Physical drone:
 ros2 launch thyra thyra.launch.py
 ```
 
+This launch is for real hardware. It starts the physical-flight ROS 2 stack and opens the uXRCE-DDS bridge (Micro XRCE Agent path) to the flight controller so PX4 topics and commands can flow between the onboard computer and the FC.
+
 Simulation:
 
 ```bash
 ros2 launch thyra thyra_sim.launch.py
 ```
+
+Prerequisite: QGroundControl must be installed and running before launching simulation.
+
+This launch is for simulation. It starts the ROS 2 stack in simulation mode and connects through the simulation transport (typically UDP via Micro XRCE Agent) instead of the physical serial link to the flight controller.
 
 ## 5. Minimal Command Test
 
@@ -63,6 +92,8 @@ After arming, send the next command promptly. PX4 safety can disarm the vehicle 
 ## Next Pages
 
 - [Physical Drone Setup](Physical-Drone-Setup)
+- [FCU Setup](FCU-Setup)
+- [Onboard PC Setup](Onboard-PC-Setup)
 - [Software Architecture](Software-Architecture)
 - [asr_autopilot Package](asr_autopilot-Package)
 - [asr_gcs Package](asr_gcs-Package)

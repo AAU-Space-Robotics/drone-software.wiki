@@ -5,12 +5,14 @@ This wiki is the operational and developer documentation for the drone-software 
 Current baseline:
 - ROS 2 distro: Jazzy
 - Primary onboard computer: Raspberry Pi 5
-- Secondary platform: Jetson Orin (draft setup under validation)
+- Secondary platform: Jetson Orin (draft setup, not complete yet)
 
 ## Start Here
 
 - [Getting Started](Getting-Started)
 - [Physical Drone Setup](Physical-Drone-Setup)
+- [FCU Setup](FCU-Setup)
+- [Onboard PC Setup](Onboard-PC-Setup)
 - [Software Architecture](Software-Architecture)
 - [asr_autopilot Package](asr_autopilot-Package)
 - [asr_gcs Package](asr_gcs-Package)
