@@ -37,6 +37,7 @@ Ensure these entries exist:
 ```text
 enable_uart=1
 dtoverlay=uart0-pi5
+dtoverlay=disable-bt
 ```
 
 Grant serial access:
