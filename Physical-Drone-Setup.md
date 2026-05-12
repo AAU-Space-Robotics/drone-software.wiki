@@ -137,3 +137,8 @@ Move to [FCU Setup](FCU-Setup) when all of the following are true:
 - Power wiring is complete and verified
 - FCU <-> onboard companion wiring is complete (TELEM2 link)
 - No loose connections remain after a power-cycle check
+
+Pinout:
+Blue = TX
+Red = RX
+On jetson / Pi site
