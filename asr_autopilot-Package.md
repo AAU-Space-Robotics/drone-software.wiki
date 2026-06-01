@@ -92,3 +92,17 @@ Examples:
 - Tune and validate in simulation before physical flight
 - Keep parameter changes versioned and documented per test campaign
 - Verify action server readiness before sending mission commands
+
+## Source
+
+- Manifest: [src/asr_flightstack/src/asr_autopilot/package.xml](../asr_flightstack/src/asr_autopilot/package.xml#L1)
+- CMake executable entry: [src/asr_flightstack/src/asr_autopilot/CMakeLists.txt](../asr_flightstack/src/asr_autopilot/CMakeLists.txt#L27)
+- Main entry point: [src/asr_flightstack/src/asr_autopilot/src/main.cpp](../asr_flightstack/src/asr_autopilot/src/main.cpp#L1964)
+- Controller logic: [src/asr_flightstack/src/asr_autopilot/src/controller.cpp](../asr_flightstack/src/asr_autopilot/src/controller.cpp#L18)
+- State manager: [src/asr_flightstack/src/asr_autopilot/src/state_manager.cpp](../asr_flightstack/src/asr_autopilot/src/state_manager.cpp#L5)
+- Launch and config: [src/asr_flightstack/src/asr_autopilot/launch](../asr_flightstack/src/asr_autopilot/launch/)
+
+Quick open (example):
+```bash
+${EDITOR:-vim} ../asr_flightstack/src/asr_autopilot/src/main.cpp
+```

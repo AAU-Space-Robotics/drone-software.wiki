@@ -1,3 +1,5 @@
+**ARCHIVE NOTE:** This page is legacy documentation retained for historical reference. It is not the recommended bring-up path — see [Home](Home) and the Jetson Orin setup for current instructions.
+
 # AAU Space Robotics: Drone
 This repository contains the code for the AAU Space Robotics Drone.
 

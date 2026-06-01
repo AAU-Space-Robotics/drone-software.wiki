@@ -1,36 +1,27 @@
 # AAU Space Robotics Drone Wiki
 
-This wiki is the operational and developer documentation for the drone-software repository.
+This wiki is the operational and developer documentation for the drone software.
 
 Current baseline:
 - ROS 2 distro: Jazzy
-- Primary onboard computer: Raspberry Pi 5
-- Secondary platform: Jetson Orin (draft setup, not complete yet)
+- Primary onboard computer: Jetson Orin (GPU-accelerated)
+- Legacy/legacy-supported platform: Raspberry Pi 5 (outdated)
 
 ## Start Here
 
-- [Getting Started](Getting-Started)
-- [Physical Drone Setup](Physical-Drone-Setup)
-- [FCU Setup](FCU-Setup)
-- [Onboard PC Setup](Onboard-PC-Setup)
-- [Software Architecture](Software-Architecture)
-- [asr_autopilot Package](asr_autopilot-Package)
-- [asr_gcs Package](asr_gcs-Package)
-- [Troubleshooting](Troubleshooting)
+- Beginner path: [Getting Started](Getting-Started)
+- Quick bring-up (primary): [Jetson Orin (primary)](Physical-Setup-Jetson-Orin-Draft)
+- Developer reference: [Software Architecture](Software-Architecture)
 
-## Scope and Principles
+## Purpose and Audience
 
-This wiki is written to support:
-- Bring-up of physical and simulated systems
-- Safe operation and debugging
-- Fast onboarding for new team members
+This documentation is aimed at new team members and developers who need a reliable, practical path to building, launching, and operating the flight stack. Operator-focused checklists and developer-facing package details are both included.
 
 Documentation style goals:
 - Keep commands copy-paste ready
-- Prefer practical checks over long theory
+- Prefer practical checks and verification over long theory
 - Mark draft content clearly when not yet validated
 
 ## Legacy
 
-The previous documentation is still available as reference:
-- [Old Guide (legacy)](Old-guide)
+Older, legacy instructions remain available but are archived in the wiki's Archive section and are not the recommended path for new bring-ups.

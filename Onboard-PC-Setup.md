@@ -8,8 +8,8 @@ Prepare the onboard PC so it can run the ROS 2 stack and communicate with the FC
 
 ## Choose Platform Setup
 
-- [Physical Setup: Raspberry Pi 5](Physical-Setup-Raspberry-Pi-5)
-- [Physical Setup: Jetson Orin (Draft)](Physical-Setup-Jetson-Orin-Draft)
+- [Physical Setup: Jetson Orin (primary)](Physical-Setup-Jetson-Orin-Draft)
+- [Physical Setup: Raspberry Pi 5 (legacy)](Physical-Setup-Raspberry-Pi-5)
 
 ## Minimum Validation
 

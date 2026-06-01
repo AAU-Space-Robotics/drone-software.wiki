@@ -30,5 +30,6 @@ Jetson Orin is intended as an alternative onboard compute platform with similar 
 
 ## Temporary Guidance
 
-Until this page is completed, use Raspberry Pi 5 setup as the validated production flow:
-- [Physical Setup: Raspberry Pi 5](Physical-Setup-Raspberry-Pi-5)
+Jetson Orin is the intended primary platform. While this page is a draft, prefer Jetson-first bring-up where possible. Raspberry Pi 5 is kept only as a legacy reference:
+- Primary (recommended): [Jetson Orin (primary)](Physical-Setup-Jetson-Orin-Draft)
+- Legacy reference: [Physical Setup: Raspberry Pi 5](Physical-Setup-Raspberry-Pi-5)

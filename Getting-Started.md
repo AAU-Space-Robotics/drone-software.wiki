@@ -10,11 +10,11 @@ This page gives the shortest path to a working setup for development and basic o
 
 ## Bring-Up Order (Physical System)
 
-Use this order for first-time physical bring-up:
+Use this order for first-time physical bring-up (Jetson Orin baseline):
 
 1. [Physical Drone Setup](Physical-Drone-Setup)
 2. [FCU Setup](FCU-Setup)
-3. [Onboard PC Setup](Onboard-PC-Setup)
+3. [Onboard PC Setup (Jetson)](Physical-Setup-Jetson-Orin-Draft)
 
 ## 1. Clone Repository
 
@@ -31,10 +31,16 @@ For development machine and simulation support:
 ./setup/setup_workspace.sh
 ```
 
-For onboard Raspberry Pi 5 setup:
+For primary onboard Jetson Orin setup (recommended):
 
 ```bash
-./setup/setup_workspace_pi.sh
+./setup/setup_workspace_jetson.sh
+```
+
+Raspberry Pi 5 setup is now legacy and kept only for archival/reference purposes:
+
+```bash
+./setup/setup_workspace_pi.sh  # legacy
 ```
 
 If you get a permission error, run the script with:
@@ -48,8 +54,8 @@ bash setup/setup_workspace.sh
 Both setup scripts can take a long time to finish.
 
 - Development machine + simulation script can be slow because it installs and builds simulation dependencies.
-- Raspberry Pi 5 setup can also be slow because package installation and build steps are much slower on Pi hardware.
-- The Pi setup does not include simulation support. This is intentional, since simulation workloads are too heavy for typical onboard Pi operation.
+- Jetson Orin setup can also be slow because it installs GPU drivers and other hardware-dependent packages.
+- The Pi setup is legacy and does not include simulation support.
 - Running development in WSL is possible but not recommended for simulation-heavy work. Expect additional lag and overhead compared to a native Linux setup.
 
 ## 3. Build Workspace

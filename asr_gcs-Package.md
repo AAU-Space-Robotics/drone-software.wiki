@@ -63,3 +63,17 @@ Python tools rely on packages such as:
 - Treat GCS heartbeat as mandatory for safe offboard operation
 - Validate joystick mapping before arming
 - Keep GUI and heartbeat running during field tests
+
+## Source
+
+- Manifest: [src/asr_flightstack/src/asr_gcs/package.xml](../asr_flightstack/src/asr_gcs/package.xml#L1)
+- C++ GCS node entry: [src/asr_flightstack/src/asr_gcs/CMakeLists.txt](../asr_flightstack/src/asr_gcs/CMakeLists.txt#L75)
+- Program install entry: [src/asr_flightstack/src/asr_gcs/CMakeLists.txt](../asr_flightstack/src/asr_gcs/CMakeLists.txt#L89)
+- GCS app entry point: [src/asr_flightstack/src/asr_gcs/src/gcs.cpp](../asr_flightstack/src/asr_gcs/src/gcs.cpp#L28)
+- Manual controller entry point: [src/asr_flightstack/src/asr_gcs/script/manual_controller.py](../asr_flightstack/src/asr_gcs/script/manual_controller.py#L182)
+- UI scripts: [src/asr_flightstack/src/asr_gcs/script](../asr_flightstack/src/asr_gcs/script/)
+
+Quick open (example):
+```bash
+${EDITOR:-vim} ../asr_flightstack/src/asr_gcs/src/gcs.cpp
+```

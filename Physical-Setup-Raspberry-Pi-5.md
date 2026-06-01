@@ -1,10 +1,12 @@
 # Physical Setup: Raspberry Pi 5
 
-Status: Active platform
+Status: Deprecated / legacy (archived)
 
-This page updates the old setup flow to the current baseline:
+Note: Jetson Orin is now the primary supported companion computer and should be used for all new bring-ups. This Raspberry Pi 5 page is retained for historical reference only and may contain outdated steps; follow the Jetson Orin setup for current instructions.
+
+This page documents the older Raspberry Pi 5 setup flow (legacy):
 - ROS 2 Jazzy
-- Raspberry Pi 5
+- Raspberry Pi 5 (legacy)
 - Serial link to Cube Orange over TELEM2
 
 ## 1. OS and Base Access
@@ -63,15 +65,18 @@ source /opt/ros/jazzy/setup.bash
 ros2 --help
 ```
 
-## 4. Clone and Setup Workspace
+## 4. Clone and Setup Workspace (legacy)
+
+This section documents the legacy Pi setup script; use the Jetson setup for current work.
 
 ```bash
 git clone https://github.com/AAU-Space-Robotics/drone-software.git
 cd drone-software
+# Legacy (archived) Pi setup script — Jetson is the recommended platform
 bash setup/setup_workspace_pi.sh
 ```
 
-This script installs required dependencies and external components used by this workspace (including Micro XRCE Agent and camera dependencies).
+This script installs required dependencies and external components used by the legacy Pi workflow (including Micro XRCE Agent and camera dependencies). It is provided for historical reference and is not actively maintained.
 
 ## 5. Build and Source
 

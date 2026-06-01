@@ -10,7 +10,7 @@ The table below gives a compact view of the drone's physical design and the role
 | --- | --- | --- |
 | Airframe | Structural platform for all components | Holybro X500 V2 frame |
 | Flight controller | Stabilization and low-level actuation | Cube Orange ADS Kit, PX4 stack |
-| Onboard computer | Mission logic and ROS 2 integration | Raspberry Pi 5, upgrade path to Jetson Orin Nano |
+| Onboard computer | Mission logic and ROS 2 integration | Jetson Orin (primary), Raspberry Pi 5 (legacy) |
 | Position estimation | Global localization for autonomous flight | H-RTK F9P GNSS with base station support |
 | Telemetry link | Ground-station communication | SiK Radio at 915 MHz |
 | Power system | Electrical distribution and flight power | 4-cell LiPo battery, BEC for peripherals |
@@ -20,7 +20,7 @@ The table below gives a compact view of the drone's physical design and the role
 
 Thyra is built from a set of commercial components, including the platform, flight controller, onboard computer, motors, GPS, telemetry radio, and battery. These components were selected so the drone can carry a camera, such as the Intel RealSense D435, which supports computer vision for detecting probes in the drone's sub-task. The current hardware stage supports autonomous flight through RTK-based position estimation and telemetry to a control station via Holybro SiK radios.
 
-The camera pipeline is still being integrated. When enabled, the camera feed, including RGB and depth images, will be sent via ROS 2 DDS to a MATLAB-based ground control station, where a neural network will infer probe locations. Because the computer vision workload is handled offboard, the Raspberry Pi 5 is sufficient for the onboard role.
+The camera pipeline is still being integrated. When enabled, the camera feed, including RGB and depth images, will be sent via ROS 2 DDS for perception. Perception workloads are expected to run onboard on Jetson Orin (GPU-accelerated). Raspberry Pi 5 is retained as a legacy reference for older, offboard-processing workflows.
 
 ## Current System View
 
@@ -49,7 +49,7 @@ The table below expands the information matrix into a component-level summary.
 | Propellers | 4 | 1045 | Thrust generation |
 | Power Distribution Board | 1 | XT60 plug for battery, XT30 plugs for ESCs and peripherals | Power routing |
 | Battery | 1 | 4-cell LiPo battery | Main flight power source |
-| Onboard Computer | 1 | Raspberry Pi 5, with Jetson Orin Nano as a future upgrade path | Mission execution and ROS 2 integration |
+| Onboard Computer | 1 | Jetson Orin (primary) | Mission execution and ROS 2 integration |
 | BEC | 1 | 5V, 5A | Regulated peripheral power |
 | Telemetry | 1 | SiK Radio, 500mW, 915 MHz | Ground-station data link |
 | Position Estimation System | 1 | H-RTK F9P GNSS Series | Autonomous localization |
@@ -70,7 +70,7 @@ The power consumption and weight distribution are important for ensuring the dro
 | GPS Module | 5 | 0.25 | 0.25 |
 | LiDAR Sensor | 5 | 0.085 | 0.085 |
 | Telemetry Module | 5 | 0.01 | 0.01 |
-| Raspberry Pi 5 | 5 | 1.2 | 6 |
+| Jetson Orin | TBD | TBD | TBD |
 | Intel RealSense D435 | 5 | 0.4 | 0.7 |
 | Battery | 14.8 | Capacity: 3.7Ah (54.76 Wh) | -- |
 | Average Runtime (95-10% battery) | -- | 0.25 hours | -- |
@@ -86,7 +86,7 @@ The power consumption and weight distribution are important for ensuring the dro
 | GPS Module | 0.049 | GNSS module |
 | LiDAR Sensor | 0.034 | Lightweight laser-based sensor |
 | Telemetry Module | 0.023 | Long-range communication |
-| Raspberry Pi 5 + heatsink | 0.074 | Onboard compute |
+| Jetson Orin + heatsink | TBD | Onboard compute (primary) |
 | Intel RealSense D435 | 0.047 | Depth camera |
 | Battery | 0.355 | LiPo battery |
 | Propellers | 0.048 | 4 propellers, 0.012 kg each |
@@ -96,11 +96,11 @@ The power consumption and weight distribution are important for ensuring the dro
 
 The drone was not purchased as a pre-assembled unit; rather, the team selected each component to meet the competition requirements. All code has been developed by the team, and the current control structure is organized around the onboard computer, the flight controller, and the external ground control station.
 
-The onboard computer, currently a Raspberry Pi 5, runs Ubuntu 24.04 to ensure compatibility with ROS 2. This setup was chosen for its structured framework, scalability, and support for distributed systems, making it suitable for managing complex drone operations. The code required to fly the drone runs onboard. In principle, the drone could fly without a ground-station connection, but safety systems are implemented to prevent that behavior during normal operation. The onboard computer uses uXRCE-DDS middleware to expose uORB messages from the flight controller as ROS 2 topics, with communication occurring over a serial port on the Raspberry Pi.
+The onboard computer baseline is Jetson Orin running Ubuntu 24.04 with ROS 2 (Jazzy). This provides GPU acceleration for perception and higher compute capacity for mission logic. The code required to fly the drone runs onboard. In principle, the drone could fly without a ground-station connection, but safety systems are implemented to prevent that behavior during normal operation. The onboard computer uses uXRCE-DDS middleware to expose uORB messages from the flight controller as ROS 2 topics; transport and device nodes are configured per the chosen companion computer platform.
 
 The flight controller maintains the drone's specified orientation and thrust level while publishing state data such as attitude, acceleration, and global position estimates to the onboard computer. This data allows the onboard computer to run the control program in MATLAB Simulink. The flight code is written in C++ to ensure real-time responsiveness, which is important for preventing crashes. The onboard computer requires attitude, acceleration, and global position data to control the drone's position and move it autonomously between designated locations. The current control system uses a cascaded position/velocity control loop.
 
-The main program on the onboard PC acts as the mission executor. It follows commands and decides how to fly to the target locations at specified times. An external GCS is always present to monitor drone behavior. In addition to the custom GUI in the GCS, MATLAB serves as the mission planner and handles the computer vision tasks. Because MATLAB runs on an external PC, the need for heavy neural-network computation on the onboard Raspberry Pi is reduced. With this setup, the drone is estimated to be able to fly for roughly 15 minutes under the stated configuration.
+The main program on the onboard PC acts as the mission executor. It follows commands and decides how to fly to the target locations at specified times. An external GCS is always present to monitor drone behavior. In addition to the custom GUI in the GCS, MATLAB serves as the mission planner and handles the computer vision tasks. In historical Pi-based setups the heavy neural-network computation was run offboard on MATLAB/PCs; with the Jetson Orin baseline, onboard GPU-accelerated inference is expected and the compute/power tradeoffs differ. With the legacy Pi-based configuration the drone was estimated to fly for roughly 15 minutes under the stated configuration.
 
 ## Development Outlook
 
